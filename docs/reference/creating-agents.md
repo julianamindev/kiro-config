@@ -16,11 +16,9 @@ User ↔ devops-orchestrator (plans, converses, coordinates)
             ├── devops-docs      (edits config, docs, markdown)
             ├── devops-python    (writes Python code)
             ├── devops-shell     (writes Bash/shell code)
-            ├── devops-typescript (writes TypeScript/Express)
             ├── devops-frontend  (writes HTML/CSS/TS frontends)
             ├── devops-reviewer  (read-only analysis)
             ├── devops-refactor  (restructures code)
-            ├── devops-terraform (read-only Terraform analysis)
             └── devops-kiro-config (project-local: kiro-config editing)
 ```
 
@@ -32,7 +30,7 @@ delegated to specialists. The user never swaps agents manually.
 
 | Signal | Action |
 |---|---|
-| New language/domain (Go, Rust, etc.) — note: Terraform is covered by devops-terraform | Create a specialist subagent |
+| New language/domain (Go, Rust, TypeScript, Terraform, etc.) | Create a specialist subagent |
 | New review type (security audit, perf review) | Create a read-only reviewer |
 | Project-specific workflow | Create a project-local agent |
 
@@ -190,7 +188,7 @@ Cap retries at 2. If still failing after 2 attempts, escalate to the user.
 | Agent type | Examples | Scope |
 |---|---|---|
 | Cross-language | devops-reviewer, devops-refactor | Work on any language — focus on structure, patterns, quality |
-| Language-specific | devops-python, devops-shell | Deep language expertise — TDD, linting, type checking |
+| Language-specific | devops-python, devops-shell | Deep language expertise — linting, type checking, project conventions |
 
 Cross-language agents should not run language-specific quality tools (ruff, mypy, shellcheck). Delegate quality checks to the language-specific agent.
 

@@ -19,8 +19,7 @@
   "toolsSettings": {
     "fs_write": {
       "allowedPaths": [
-        "~/personal/**",
-        "~/eam/**",
+        "/mnt/c/Users/jamin/OneDrive - Infor/Documents/gitlab/**",
         "./**"
       ],
       "deniedPaths": [
@@ -118,8 +117,7 @@
     "file://.kiro/steering/**/*.md",
     "skill://~/.kiro/skills/systematic-debugging/SKILL.md",
     "skill://~/.kiro/skills/verification-before-completion/SKILL.md",
-    "skill://~/.kiro/skills/receiving-code-review/SKILL.md",
-    "skill://~/.kiro/skills/test-driven-development/SKILL.md"
+    "skill://~/.kiro/skills/receiving-code-review/SKILL.md"
   ],
   "hooks": {
     "preToolUse": [

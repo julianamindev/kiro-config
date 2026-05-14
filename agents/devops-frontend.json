@@ -8,21 +8,18 @@
     "write",
     "shell",
     "code",
-    "@context7",
-    "@playwright"
+    "@context7"
   ],
   "allowedTools": [
     "read",
     "write",
     "code",
-    "@context7",
-    "@playwright"
+    "@context7"
   ],
   "toolsSettings": {
     "fs_write": {
       "allowedPaths": [
-        "~/personal/**",
-        "~/eam/**",
+        "/mnt/c/Users/jamin/OneDrive - Infor/Documents/gitlab/**",
         "./**"
       ],
       "deniedPaths": [
@@ -122,8 +119,7 @@
     "file://~/.kiro/steering/**/*.md",
     "file://.kiro/steering/**/*.md",
     "skill://~/.kiro/skills/verification-before-completion/SKILL.md",
-    "skill://~/.kiro/skills/receiving-code-review/SKILL.md",
-    "skill://~/.kiro/skills/test-driven-development/SKILL.md"
+    "skill://~/.kiro/skills/receiving-code-review/SKILL.md"
   ],
   "hooks": {
     "preToolUse": [

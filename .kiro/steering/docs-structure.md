@@ -14,8 +14,8 @@
 | docs/reference/creating-agents.md | architecture diagram |
 | docs/reference/security-model.md | agent deny-list mentions, Infrastructure Read-Only Policy table |
 | docs/reference/audit-playbook.md | agent/hook/skill references, invariant checks |
-| docs/setup/team-onboarding.md | architecture diagram, counts |
 | docs/setup/kiro-cli-install-checklist.md | global/available skill counts |
+| GETTING-STARTED.md | architecture, counts, MCP servers, setup steps |
 | docs/setup/troubleshooting.md | steering file list, hook references |
 | docs/reference/CHANGELOG.md | delivered artifacts per version |
 | skills/agent-audit/SKILL.md | baseline counts (agents, skills, steering, hooks) |

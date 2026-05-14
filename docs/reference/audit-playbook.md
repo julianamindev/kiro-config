@@ -49,7 +49,6 @@ drifted. Each invariant has a concrete check command.
 |---|---|---|
 | A1 | Post-implementation skill trigger list matches orchestrator's list | `diff <(grep 'Fires automatically' skills/post-implementation/SKILL.md \| grep -oE 'dev-[a-z-]+' \| sort -u) <(sed -n '8,11p' agents/prompts/orchestrator.md \| grep -oE 'dev-[a-z-]+' \| sort -u)` — no diff |
 | A2 | Every subagent that claims MCP access in its prompt has `includeMcpJson: true` AND the tool in both `tools` and `allowedTools` | see §3.3 |
-| A3 | `dev-frontend` and `dev-shell` have `test-driven-development` skill in resources | `jq '.resources[]' agents/dev-frontend.json \| grep test-driven && jq '.resources[]' agents/dev-shell.json \| grep test-driven` |
 | A4 | No prompt enumerates design principles (they're in steering) | `! grep -rE 'Rule of Three\|Fail Fast\|KISS over DRY\|Least Knowledge\|Boy-Scout\|Least Astonishment' agents/prompts/*.md` — zero matches |
 | A5 | `writing-plans` skill references `dev-reviewer`, not `plan-reviewer` | `! grep 'plan-reviewer' skills/writing-plans/SKILL.md` |
 | A6 | No hardcoded author-specific paths in skill or prompt files | `! grep -r 'personal/kiro-config' skills/ agents/prompts/` |
@@ -123,11 +122,6 @@ jq '.toolsSettings.fs_write.allowedPaths' agents/dev-orchestrator.json | grep -q
 skill_agents=$(grep 'Fires automatically' skills/post-implementation/SKILL.md | grep -oE 'dev-[a-z-]+' | sort -u)
 orch_agents=$(sed -n '8,11p' agents/prompts/orchestrator.md | grep -oE 'dev-[a-z-]+' | sort -u)
 [ "$skill_agents" = "$orch_agents" ] || echo "FAIL A1: trigger list mismatch"
-
-# A3: TDD on frontend and shell
-for f in agents/dev-frontend.json agents/dev-shell.json; do
-  jq '.resources[]' "$f" | grep -q test-driven || echo "FAIL A3: $f missing TDD"
-done
 
 # A4: No design principles in prompts
 count=$(grep -rE 'Rule of Three|Fail Fast|KISS over DRY' agents/prompts/*.md 2>/dev/null | wc -l)
@@ -379,7 +373,7 @@ Steering docs must:
 - Acknowledge context sensitivity (dev vs prod, different projects)
 
 After adding a new steering doc:
-- Update steering count in README.md, team-onboarding.md, kiro-cli-install-checklist.md
+- Update steering count in README.md, GETTING-STARTED.md, kiro-cli-install-checklist.md
 - Update `doc-consistency.sh` if it checks the count
 - Run a full prompt audit for new duplication opportunities
 
@@ -389,9 +383,9 @@ Default stance: MCP disabled. Enable only when the agent needs external
 documentation lookups that can't be pre-fetched by the orchestrator.
 
 Current selective enablement:
-- `dev-python`: Context7 + AWS Documentation
-- `dev-typescript`, `dev-shell`, `dev-refactor`, `dev-frontend`: Context7 (frontend also Playwright)
-- `dev-docs`, `dev-reviewer`, `dev-kiro-config`: no MCP
+- `devops-python`: Context7 + AWS Documentation
+- `devops-shell`, `devops-refactor`, `devops-frontend`: Context7
+- `devops-docs`, `devops-reviewer`, `devops-kiro-config`: no MCP
 
 When enabling on a new agent:
 1. `"includeMcpJson": true`
@@ -500,7 +494,7 @@ Case studies from real bugs. Use as pattern-match fuel when auditing.
 
 ### 7.12 Parallel-safety violated by shared files
 
-**Symptom:** Tasks 10 and 12 both claimed parallel dispatch. Both touched `team-onboarding.md` and `kiro-cli-install-checklist.md`. Race condition on the same file.
+**Symptom:** Two upstream tasks both claimed parallel dispatch but both touched the same setup docs. Race condition on the same file.
 **Root cause:** File lists not cross-checked across parallel tasks.
 **Fix pattern:** Before marking tasks parallel-safe, list all files each task touches. If any file appears in two tasks, they must be sequential (or merged).
 **How to detect:** Extract file lists from all parallel tasks; compute intersection; must be empty.
@@ -555,4 +549,4 @@ Case studies from real bugs. Use as pattern-match fuel when auditing.
 - **2026-04-17 (post-release hook hardening):** Added §1.5 known-limitations section documenting project-local `dev-kiro-config` design and the rm first-token trade-off. Added S9 invariant + `scripts/test-hooks.sh` for hook behavior regression testing. Added §7.15-7.18 covering hook FP/gap patterns found and fixed post-v0.5.0.
 - **2026-04-17 (v0.6.0 backlog remediation):** Seven findings closed from v0.5.1 backlog (H-05, H-11, M-03, M-08, M-12, L-01, L-06). Added S10 invariant for aws s3 deny coverage. Hybrid deny+allow approach tested and rejected; enumerative deny adopted.
 
-> Note: as of v0.7.0, dev-* agents were renamed to devops-*. See docs/specs/2026-04-18-devops-terraform-and-rename/spec.md.
+> Note: agents were renamed from `dev-*` to `devops-*` upstream before the team fork.

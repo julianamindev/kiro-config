@@ -54,19 +54,16 @@ Skills activate automatically when you use these phrases. See [Skill Catalog](..
 
 | Skill | When it activates |
 |-------|-------------------|
-| test-driven-development | During feature/bugfix implementation |
 | systematic-debugging | When encountering bugs or test failures |
 | verification-before-completion | Before any agent claims work is done |
 | receiving-code-review | When processing review feedback |
 | post-implementation | After any specialist returns DONE |
 
-### Domain-specific audits (on devops-reviewer or devops-terraform)
+### Domain-specific audits (on devops-reviewer)
 
 | Phrase | Skill |
 |--------|-------|
 | "audit Python code" / "lint" / "check code quality" | python-audit |
-| "audit TypeScript" / "check TypeScript code" | typescript-audit |
-| "diagnose terraform" / "why did plan fail" / "trace terraform issue" | terraform-audit |
 
 ## MCP servers
 

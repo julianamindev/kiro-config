@@ -25,12 +25,10 @@ and the orchestrator routes it.
 | devops-orchestrator | Plans, designs, delegates, git ops | Read + Write |
 | devops-python | Python scripts, boto3, CLI tools | Write |
 | devops-shell | Bash scripts, Makefiles, cron jobs | Write |
-| devops-typescript | TypeScript/Express backends, Vitest | Write |
 | devops-frontend | HTML, CSS, browser TypeScript, Chart.js | Write |
 | devops-docs | Markdown, JSON, YAML, config files | Write |
 | devops-refactor | Restructures code, preserves behavior | Write |
 | devops-reviewer | Code review, security analysis | Read-only |
-| devops-terraform | Terraform analysis, variable tracing | Read-only |
 | base | Standalone agent for quick questions | Read + Write |
 
 **base** is useful when you don't need orchestration — quick questions, one-off

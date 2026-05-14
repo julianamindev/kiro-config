@@ -14,10 +14,10 @@ echo 'kiro-cli settings knowledge.chunkOverlap 256'
 echo "kiro-cli settings knowledge.defaultExcludePatterns '[\"*.tfstate\",\"*.tfstate.backup\",\".terraform/**\",\"node_modules/**\",\"__pycache__/**\",\".git/**\",\"*.pyc\"]'"
 echo ""
 echo "# 2. Add SRE project knowledge base"
-echo '/knowledge add --name "eam-sre" --path ~/eam/eam-sre/rommel-porras --include "*.sh" --include "*.py" --include "*.tf" --include "*.yaml" --include "*.yml" --include "*.md" --include "*.json" --include "*.toml" --exclude ".terraform/**" --exclude "*.tfstate*" --index-type Best'
+echo '/knowledge add --name "eam-sre" --path /mnt/c/Users/jamin/OneDrive - Infor/Documents/gitlab --include "*.sh" --include "*.py" --include "*.tf" --include "*.yaml" --include "*.yml" --include "*.md" --include "*.json" --include "*.toml" --exclude ".terraform/**" --exclude "*.tfstate*" --index-type Best'
 echo ""
 echo "# 3. Add kiro-config knowledge base"
-echo '/knowledge add --name "kiro-config" --path ~/personal/kiro-config --include "*.md" --include "*.sh" --include "*.json" --index-type Best'
+echo '/knowledge add --name "kiro-config" --path /mnt/c/Users/jamin/OneDrive - Infor/Documents/github/kiro-config --include "*.md" --include "*.sh" --include "*.json" --index-type Best'
 echo ""
 echo "# 4. Verify"
 echo '/knowledge show'

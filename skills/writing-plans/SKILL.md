@@ -7,7 +7,7 @@ description: Use when you have a spec or requirements for a multi-step task, bef
 
 ## Overview
 
-Write comprehensive implementation plans assuming the engineer has zero context for our codebase and questionable taste. Document everything they need to know: which files to touch for each task, code, testing, docs they might need to check, how to test it. Give them the whole plan as bite-sized tasks. DRY. YAGNI. TDD. Frequent commits.
+Write comprehensive implementation plans assuming the engineer has zero context for our codebase and questionable taste. Document everything they need to know: which files to touch for each task, code, testing, docs they might need to check, how to test it. Give them the whole plan as bite-sized tasks. DRY. YAGNI. Frequent commits.
 
 Assume they are a skilled developer, but know almost nothing about our toolset or problem domain. Assume they don't know good test design very well.
 
@@ -104,15 +104,13 @@ Subagent reports DONE to orchestrator. Orchestrator handles staging and committi
 - Exact file paths always
 - Complete code in plan (not "add validation")
 - Exact commands with expected output
-- DRY, YAGNI, TDD, frequent commits
+- DRY, YAGNI, frequent commits
 
 ## Non-Code Tasks
 
-Not all work is TDD code. For file moves, path updates, config edits,
-and documentation changes:
-- Use exact before/after strings instead of TDD steps
-- Provide the literal `oldStr` and `newStr` for each replacement
-- Verification is grep-based (zero stale references) not test-based
+For file moves, path updates, config edits, and documentation changes:
+- Use exact before/after strings (literal `oldStr` and `newStr` for each replacement)
+- Verification is grep-based (zero stale references)
 - These tasks route to devops-docs, not devops-python
 
 ## Plan Review Loop
@@ -140,5 +138,4 @@ After saving the plan, offer execution choice:
   review gates
 - Then dispatch according to the execution plan — parallel stages first,
   review stage last
-- For tasks requiring TDD within a stage, use subagent-driven-development
 - Fresh delegate per task + two-stage review (spec compliance, then code quality)

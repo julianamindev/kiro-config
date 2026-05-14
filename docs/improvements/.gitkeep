@@ -1,0 +1,23 @@
+# Keep docs/improvements/ tracked in git when empty.
+
+## Two files live here:
+
+- `pending.md` — **gitignored, per-machine local**.
+  Orchestrator and post-implementation skill append friction here automatically
+  (retries, routing corrections, missing context, subagent failures).
+  Stays local to avoid merge conflicts across teammates.
+
+- `resolved.md` — **committed, team-shared**.
+  Curated record of improvements that have been proposed, reviewed, and applied.
+  Each entry links to the PR/commit that made the change.
+
+## Team workflow
+
+1. Use kiro-cli normally — friction accumulates in your local `pending.md`
+2. Periodically (weekly?), say "agent-audit" in a kiro-cli session inside this repo
+3. Orchestrator reads your `pending.md`, proposes config changes
+4. Open a PR with the changes you approve
+5. After merge, add an entry to `resolved.md` and delete the corresponding lines from your local `pending.md`
+
+The team learns at the `resolved.md` layer (shared decisions), while each teammate
+keeps their raw friction stream private until they're ready to propose changes.

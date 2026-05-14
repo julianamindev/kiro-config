@@ -3,7 +3,9 @@ set -euo pipefail
 
 KIRO_CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 KIRO_HOME="${HOME}/.kiro"
-DIRS=(steering agents skills settings hooks docs)
+
+# Symlinked directories (settings/ is intentionally excluded — see below).
+DIRS=(steering agents skills hooks docs)
 
 mkdir -p "${KIRO_HOME}"
 
@@ -26,6 +28,13 @@ for dir in "${DIRS[@]}"; do
     echo "  linked: ~/.kiro/${dir} -> ${source}"
   fi
 done
+
+# settings/ is NOT symlinked — each teammate's ~/.kiro/settings/ stays local
+# (preserves personal MCP servers, auth tokens, etc.). Instead, we merge the
+# team's mcp.json into the teammate's existing one (preserving their entries).
+echo ""
+echo "Syncing team MCP servers into ~/.kiro/settings/mcp.json..."
+bash "${KIRO_CONFIG_DIR}/scripts/sync-mcp.sh"
 
 echo ""
 echo "Next: run ./scripts/personalize.sh to set your project paths."

@@ -173,7 +173,6 @@ You MUST complete each phase before proceeding to the next.
    - Automated test if possible
    - One-off test script if no framework
    - MUST have before fixing
-   - Use the test-driven-development skill for writing proper failing tests
 
 2. **Implement Single Fix**
    - Address the root cause identified
@@ -274,7 +273,6 @@ If systematic investigation reveals issue is truly environmental, timing-depende
 
 ## Related Skills
 
-- **test-driven-development** — For creating failing test case (Phase 4, Step 1)
 - **verification-before-completion** — Verify fix worked before claiming success
 
 ## Real-World Impact

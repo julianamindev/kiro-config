@@ -16,7 +16,6 @@
     "web_fetch",
     "web_search",
     "@context7",
-    "@awslabs.aws-diagram-mcp-server",
     "knowledge",
     "@awslabs.aws-documentation-mcp-server"
   ],
@@ -30,7 +29,6 @@
     "web_fetch",
     "web_search",
     "@context7",
-    "@awslabs.aws-diagram-mcp-server",
     "knowledge",
     "@awslabs.aws-documentation-mcp-server"
   ],
@@ -44,7 +42,6 @@
     "skill://~/.kiro/skills/trace-code/SKILL.md",
     "skill://~/.kiro/skills/codebase-audit/SKILL.md",
     "skill://~/.kiro/skills/agent-audit/SKILL.md",
-    "skill://~/.kiro/skills/test-driven-development/SKILL.md",
     "skill://~/.kiro/skills/systematic-debugging/SKILL.md",
     "skill://~/.kiro/skills/verification-before-completion/SKILL.md",
     "skill://~/.kiro/skills/receiving-code-review/SKILL.md",
@@ -106,8 +103,8 @@
     "fs_read": {
       "allowedPaths": [
         "~/.kiro",
-        "~/personal",
-        "~/eam"
+        "/mnt/c/Users/jamin/OneDrive - Infor/Documents/gitlab",
+        "./**"
       ],
       "deniedPaths": [
         "~/.ssh",
@@ -119,8 +116,8 @@
     },
     "fs_write": {
       "allowedPaths": [
-        "~/personal",
-        "~/eam"
+        "/mnt/c/Users/jamin/OneDrive - Infor/Documents/gitlab/**",
+        "./**"
       ],
       "deniedPaths": [
         "~/.ssh",

@@ -81,7 +81,7 @@ Each finding must include all five fields:
 | **Location** | `file:line` |
 | **Severity** | `high` \| `medium` \| `low` |
 | **Effort** | `small` (< 30 min) \| `medium` (1-2 hrs) \| `large` (half day+) |
-| **Agent** | Which agent would fix this: `devops-python`, `devops-typescript`, `devops-refactor`, `devops-docs`, `devops-shell` |
+| **Agent** | Which agent would fix this: `devops-python`, `devops-refactor`, `devops-docs`, `devops-shell` |
 
 ## Report Format
 

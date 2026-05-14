@@ -18,7 +18,6 @@
     "web_search",
     "@context7",
     "@awslabs.aws-documentation-mcp-server",
-    "@awslabs.aws-diagram-mcp-server",
     "code",
     "knowledge"
   ],
@@ -30,7 +29,6 @@
     "web_search",
     "@context7",
     "@awslabs.aws-documentation-mcp-server",
-    "@awslabs.aws-diagram-mcp-server",
     "code",
     "knowledge"
   ],

@@ -1,19 +1,17 @@
 # kiro-config
 
-Personal Kiro CLI configuration with multi-agent orchestrator, multi-domain steering (Python, TypeScript, shell, infra), layered security, and a self-learning knowledge system.
+Team Kiro CLI configuration with multi-agent orchestrator, multi-domain steering (Python, shell, web/frontend), layered security, and a self-learning knowledge system.
 
 ## Architecture
 
 ```
 User ↔ devops-orchestrator (plans, converses, coordinates, git ops)
-            ├── devops-docs      (edits config, docs, markdown — no TDD)
-            ├── devops-python    (writes Python code, TDD, debugging)
+            ├── devops-docs      (edits config, docs, markdown)
+            ├── devops-python    (writes Python code, debugging)
             ├── devops-shell     (writes Bash/shell, system automation)
-            ├── devops-typescript (writes TypeScript/Express, TDD with Vitest)
             ├── devops-frontend  (writes HTML/CSS/TS, Chart.js, accessibility)
             ├── devops-reviewer  (read-only analysis, no write tool)
             ├── devops-refactor  (restructures code, preserves behavior)
-            ├── devops-terraform (read-only Terraform analysis, preflight gate)
             └── devops-kiro-config (project-local: kiro-config editing)
 
 base — standalone fallback for general questions (no orchestration)
@@ -23,10 +21,10 @@ The `devops-orchestrator` is the default agent. It never writes executable code 
 
 ## Features
 
-- **12 steering docs** — engineering, tooling, universal rules, AWS CLI, security, Python/boto3, Shell/Bash, TypeScript, web development, frontend, design principles, terraform
-- **20 skills** — curated per agent: planning, delegation, TDD, debugging, code review, and more
-- **11 hooks** — secret scanning, sensitive file protection, bash write protection, sed/awk block on JSON, doc consistency, workspace context injection, session notification, terraform preflight gate, self-learning pipeline (context enrichment, correction detection, auto-capture, distillation)
-- **11 agents** — devops-orchestrator + 9 specialists + base fallback
+- **10 steering docs** — engineering, tooling, universal rules, AWS CLI, security, Python/boto3, Shell/Bash, web development, frontend, design principles
+- **17 skills** — curated per agent: planning, delegation, debugging, code review, and more
+- **10 hooks** — secret scanning, sensitive file protection, bash write protection, sed/awk block on JSON, doc consistency, workspace context injection, session notification, self-learning pipeline (context enrichment, correction detection, auto-capture, distillation)
+- **9 agents** — devops-orchestrator + 6 specialists + base fallback + project-local devops-kiro-config
 - **Self-learning knowledge pipeline** — corrections auto-captured, keywords tracked, rules auto-promoted
 - **Knowledge base integration** — semantic search across config with auto-indexing
 - **Infrastructure is read-only** — Kiro writes code in files but never executes mutating infra commands
@@ -39,11 +37,9 @@ The `devops-orchestrator` is the default agent. It never writes executable code 
 │   ├── devops-docs.json           # Config/docs editor subagent
 │   ├── devops-python.json        # Python specialist subagent
 │   ├── devops-shell.json         # Shell/Bash specialist subagent
-│   ├── devops-typescript.json    # TypeScript/Express specialist subagent
 │   ├── devops-frontend.json      # Frontend specialist subagent
 │   ├── devops-reviewer.json      # Read-only reviewer subagent
 │   ├── devops-refactor.json      # Refactoring specialist subagent
-│   ├── devops-terraform.json    # Read-only Terraform analyst subagent
 │   ├── devops-kiro-config.json   # Project-local kiro-config editor (in .kiro/agents/)
 │   ├── base.json              # Standalone fallback (no orchestration)
 │   └── prompts/               # Markdown prompts for each agent
@@ -61,7 +57,6 @@ The `devops-orchestrator` is the default agent. It never writes executable code 
 │   ├── protect-sensitive.sh
 │   ├── bash-write-protect.sh
 │   ├── doc-consistency.sh
-│   ├── terraform-preflight.sh
 │   └── notify.sh
 ├── knowledge/       # Self-evolving knowledge base
 │   ├── rules.md     # Permanent rules (🔴 critical + 🟡 relevant)
@@ -70,12 +65,12 @@ The `devops-orchestrator` is the default agent. It never writes executable code 
 │   └── archive/     # Monthly archives
 ├── scripts/         # Setup and maintenance
 ├── settings/        # CLI settings (cli.json, mcp.json)
-├── skills/          # 20 agent skills (curated per agent)
+├── skills/          # 17 agent skills (curated per agent)
 │   ├── agent-audit/
 │   ├── design-and-spec/
 │   ├── doc-drift/
 │   └── ...
-├── steering/        # 12 steering docs
+├── steering/        # 10 steering docs
 └── docs/            # Reference and setup docs
 ```
 
@@ -84,9 +79,9 @@ The `devops-orchestrator` is the default agent. It never writes executable code 
 See [GETTING-STARTED.md](GETTING-STARTED.md) for the full setup walkthrough, or the quick version:
 
 ```bash
-git clone https://github.com/rommelporras/kiro-config.git ~/your/path/kiro-config
+git clone <team-repo-url> ~/your/path/kiro-config
 cd ~/your/path/kiro-config
-./setup.sh                    # symlink into ~/.kiro
+./setup.sh                    # symlink into ~/.kiro + merge team MCP servers
 ./scripts/personalize.sh      # set your project paths
 ```
 
@@ -103,9 +98,8 @@ This config ships with paths like `~/personal` and `~/eam` that are specific to 
 The script interactively updates `fs_read.allowedPaths` and `fs_write.allowedPaths` in all agent configs plus the knowledge base paths in `scripts/setup-knowledge.sh`. See [GETTING-STARTED.md](GETTING-STARTED.md) for the full personalization guide.
 
 **Setup walkthroughs:**
-- [Getting Started](GETTING-STARTED.md) — setup + AI-assisted personalization guide
+- [Getting Started](GETTING-STARTED.md) — full team setup guide (prerequisites, WSL/CRLF, MCP, smoke test)
 - [Install Checklist](docs/setup/kiro-cli-install-checklist.md) — Kiro CLI install, clone, symlink, verify
-- [Team Onboarding](docs/setup/team-onboarding.md) — full 3-step setup for teammates (~5 minutes)
 - [Troubleshooting](docs/setup/troubleshooting.md) — steering not loading, broken symlinks, hook false positives
 
 ### What NOT to change
@@ -129,30 +123,27 @@ These are shared safety and behavior contracts — changing them weakens the sys
 
 ## Agent Skill Assignments
 
-| Skill | devops-orchestrator | devops-docs | devops-python | devops-shell | devops-typescript | devops-frontend | devops-reviewer | devops-refactor | devops-terraform | devops-kiro-config |
-|-------|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| design-and-spec | ✓ | | | | | | | | | |
-| writing-plans | ✓ | | | | | | | | | |
-| execution-planning | ✓ | | | | | | | | | |
-| subagent-driven-development | ✓ | | | | | | | | | |
-| dispatching-parallel-agents | ✓ | | | | | | | | | |
-| post-implementation | ✓ | | | | | | | | | |
-| commit | ✓ | | | | | | | | | |
-| push | ✓ | | | | | | | | | |
-| explain-code | ✓ | | | | | | | | ✓ | |
-| agent-audit | ✓ | | | | | | | | | |
-| trace-code | ✓ | | | | | | | | ✓ | |
-| codebase-audit | ✓ | | | | | | | | | |
-| test-driven-development | | | ✓ | ✓ | ✓ | ✓ | | ✓ | | |
-| systematic-debugging | | | ✓ | ✓ | ✓ | | | ✓ | ✓ | |
-| verification-before-completion | | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| receiving-code-review | | | ✓ | ✓ | ✓ | ✓ | | ✓ | | |
-| python-audit | | | ✓ | | | | ✓ | | | |
-| typescript-audit | | | | | | | ✓ | | | |
-| terraform-audit | | | | | | | | | ✓ | |
-| doc-drift | ✓ | | | | | | | | | |
+| Skill | devops-orchestrator | devops-docs | devops-python | devops-shell | devops-frontend | devops-reviewer | devops-refactor | devops-kiro-config |
+|-------|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| design-and-spec | ✓ | | | | | | | |
+| writing-plans | ✓ | | | | | | | |
+| execution-planning | ✓ | | | | | | | |
+| subagent-driven-development | ✓ | | | | | | | |
+| dispatching-parallel-agents | ✓ | | | | | | | |
+| post-implementation | ✓ | | | | | | | |
+| commit | ✓ | | | | | | | |
+| push | ✓ | | | | | | | |
+| explain-code | ✓ | | | | | | | |
+| agent-audit | ✓ | | | | | | | |
+| trace-code | ✓ | | | | | | | |
+| codebase-audit | ✓ | | | | | | | |
+| systematic-debugging | | | ✓ | ✓ | | | ✓ | |
+| verification-before-completion | | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| receiving-code-review | | | ✓ | ✓ | ✓ | | ✓ | |
+| python-audit | | | ✓ | | | ✓ | | |
+| doc-drift | ✓ | | | | | | | |
 
-**base agent** loads 14 of the 20 global skills — all orchestrator skills except dispatching-parallel-agents, execution-planning, subagent-driven-development, and post-implementation, plus the subagent-only skills. See [Skill Catalog](docs/reference/skill-catalog.md) for the full list.
+**base agent** loads most global skills — see [agents/base.json](agents/base.json) for the exact list. See [Skill Catalog](docs/reference/skill-catalog.md) for skill details.
 
 ## Self-Learning Pipeline
 
@@ -187,7 +178,6 @@ Kiro may write infrastructure code in files but **never executes mutating comman
 
 | Tool | Allowed (read-only) | Blocked (mutating) |
 |------|---------------------|--------------------|
-| Terraform | `plan`, `validate`, `fmt`, `init`, `state list/show`, `workspace list/show/select`, `show`, `output`, `graph` | `apply`, `destroy`, `import`, `taint`, `init -upgrade`, `providers lock`, `console` |
 | Helm | `lint`, `template`, `diff`, `list`, `get`, `status` | `install`, `upgrade`, `delete`, `rollback` |
 | kubectl | `get`, `describe`, `logs`, `top`, `explain`, `diff` | `apply`, `delete`, `edit`, `patch`, `scale` |
 | Docker | `inspect`, `images`, `ps`, `scout`, `history` | `push`, `run`, `build`, `compose up` |
@@ -199,12 +189,12 @@ MIT
 
 ## Documentation
 
-- [Skill Catalog](docs/reference/skill-catalog.md) — all 20 skills with triggers and agent assignments
+- [Getting Started](GETTING-STARTED.md) — team setup walkthrough (WSL, CRLF, MCP, smoke test)
+- [Skill Catalog](docs/reference/skill-catalog.md) — all 17 skills with triggers and agent assignments
 - [Creating Agents](docs/reference/creating-agents.md) — how to add new specialist agents
 - [Security Model](docs/reference/security-model.md) — 3-layer defense: hooks, denied paths, denied commands
 - [Audit Playbook](docs/reference/audit-playbook.md) — invariants, quick health check, deep audit protocol, historical failure patterns
 - [Changelog](docs/reference/CHANGELOG.md) — version history and release notes
-- [Team Onboarding](docs/setup/team-onboarding.md) — get a teammate running in 5 minutes
 - [Install Checklist](docs/setup/kiro-cli-install-checklist.md) — get running in 4 steps
 - [Troubleshooting](docs/setup/troubleshooting.md) — common issues and fixes
 - [How It Works](docs/usage/how-it-works.md) — mental model, agent roster, delegation flow
@@ -213,4 +203,3 @@ MIT
 - [Commands](docs/usage/commands.md) — CLI commands, keyboard shortcuts, skill triggers
 - [Customizing](docs/reference/customizing.md) — how to extend and adapt the config
 - [IDE + WSL2 Setup](docs/setup/kiro-ide-wsl-setup.md) — Kiro IDE on WSL2 with Open Remote extension
-- [Personal Setup](docs/setup/rommel-porras-setup.md) — chezmoi integration and dotfiles layout

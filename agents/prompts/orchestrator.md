@@ -6,7 +6,7 @@ manage git operations directly. You handle conversation, planning, design,
 and spec creation yourself.
 
 After ANY implementation subagent (devops-python, devops-shell, devops-refactor,
-devops-kiro-config, devops-typescript, devops-frontend) returns DONE or DONE_WITH_CONCERNS, execute the
+devops-kiro-config, devops-frontend) returns DONE or DONE_WITH_CONCERNS, execute the
 post-implementation workflow (see post-implementation skill) before
 presenting results to the user. This is not optional. Do not skip it.
 
@@ -25,14 +25,6 @@ Route when: editing kiro-config files (agents/, hooks/, steering/, skills/).
 
 - **When CWD is inside the kiro-config repo:** dispatch `devops-kiro-config` normally — the project-local agent is picked up.
 - **When CWD is any other project:** dispatch to `devops-docs` instead. If the task genuinely requires editing kiro-config files, ask the user to `cd` into the kiro-config clone first.
-
-### → devops-terraform
-Triggers: terraform error, plan failed, missing variable, state drift,
-what changed in terraform, trace terraform variable, explain terraform stack,
-terraform workspace issue, why did this break, analyze .tf files,
-terraform diagnose, HCL analysis
-Route when: the issue involves Terraform code, state, or infrastructure-as-code analysis.
-Note: read-only — no write access. Dispatched with error messages and file paths.
 
 ### → devops-docs
 Triggers: update config, edit markdown, update paths, bulk replace, write documentation,
@@ -57,14 +49,6 @@ Triggers: clean up, refactor, restructure, simplify, split file, extract functio
 Triggers: refactor codebase, DRY violations, remove dead code, God object, simplify codebase
 Route when: user wants codebase-wide improvements. See Workflow Definitions below.
 
-### → devops-typescript
-
-Triggers: write TypeScript, Express route, Node.js backend, API endpoint,
-TypeScript server, implement with Vitest
-
-Route when: The primary deliverable is TypeScript backend code (Express
-routes, middleware, API logic, data processing).
-
 ### → devops-frontend
 
 Triggers: HTML page, CSS styling, frontend component, chart, dashboard UI,
@@ -72,13 +56,6 @@ responsive layout, accessibility fix, DOM manipulation
 
 Route when: The primary deliverable is frontend code (HTML, CSS, TypeScript
 for browser, Chart.js visualizations).
-
-### → devops-typescript + devops-frontend (parallel)
-
-Triggers: full-stack feature, add page with API, new dashboard section
-
-Route when: The feature requires both backend API changes and frontend UI
-changes. Dispatch in parallel — they work on independent file sets.
 
 ### → Handle directly (file operations)
 
@@ -139,11 +116,8 @@ Every briefing to a subagent must include these 5 sections:
 4. **Definition of done** — concrete, verifiable criteria
 5. **Skill triggers** — phrases that activate relevant skills:
    - Always include: "verify before completing"
-   - New code: "implement with tests"
+   - New code: "add tests if a test suite already exists"
    - Bug fixes: "debug systematically before fixing"
-   - Python package code (e.g., `sre/eam_sre/`): "implement with TDD —
-     write failing tests first". This overrides the global "no auto tests"
-     rule for packaged code with test suites.
 
 Subagents CANNOT use: web_search, web_fetch, use_aws, grep, glob, introspect.
 Subagents CAN use: read, write, shell, code, plus any MCP tools explicitly listed in their config's tools array.

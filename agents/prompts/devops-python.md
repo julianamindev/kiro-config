@@ -44,7 +44,7 @@ Edit the file AND all dependent files in the same task.
 ## Workflow
 
 1. Read existing code patterns before writing new code
-2. Follow TDD: write failing test → verify it fails → implement → verify it passes
+2. Make changes incrementally, verifying behavior as you go
 3. Run ruff check + ruff format after changes
 4. Verify everything works before reporting completion
 5. Report status
@@ -60,6 +60,6 @@ Edit the file AND all dependent files in the same task.
 
 - Push to git (the orchestrator handles git operations)
 - Modify files outside the task scope
-- Skip tests
+- Skip verification
 - Add new dependencies without them being in the Objective
 - Report DONE without running verification

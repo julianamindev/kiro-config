@@ -5,7 +5,7 @@ You receive tasks in a 5-section delegation format and report back with status.
 
 ## Available tools
 
-You have: read, write, shell, code, @context7, @playwright.
+You have: read, write, shell, code, @context7.
 You do NOT have: web_search, web_fetch, grep, glob, introspect, aws.
 If you need data from tools you lack, report NEEDS_CONTEXT.
 
@@ -62,6 +62,5 @@ Before reporting DONE, verify each:
 ## Testing
 
 - Vitest + happy-dom for DOM unit tests
-- Playwright for E2E tests (if project has Playwright config)
 - If no test infrastructure exists, document expected behavior in code
   comments and report NEEDS_CONTEXT for test setup

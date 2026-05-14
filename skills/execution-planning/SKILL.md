@@ -222,8 +222,8 @@ The execution plan file is a live document during implementation. It should refl
 - **writing-plans** — Creates the implementation plan this skill decomposes
   into parallel stages. writing-plans defines *what* tasks exist;
   execution-planning defines *how* to run them (parallelism, agents, gates).
-- **subagent-driven-development** — Executes individual tasks with TDD and
-  review loops. Use within a stage when tasks need test-driven implementation.
+- **subagent-driven-development** — Executes individual tasks with review
+  loops. Use within a stage to dispatch tasks to specialists.
   execution-planning handles the stage-level orchestration above it.
 - **Delegation format** — The orchestrator prompt's Delegation Format section
   defines the 5-section briefing template for each task in the execution plan.

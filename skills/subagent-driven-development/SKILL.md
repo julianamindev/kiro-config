@@ -184,7 +184,7 @@ Done!
 ## Advantages
 
 **vs. Manual execution:**
-- Delegates follow TDD naturally
+- Delegates verify their work naturally
 - Fresh context per task (no confusion)
 - Parallel-safe (delegates don't interfere)
 - Delegate can ask questions (before AND during work)
@@ -268,5 +268,4 @@ The plan file is the single source of truth for "what happened." Someone reading
 ## Related Skills
 
 - **writing-plans** — Creates the plan this skill executes
-- **test-driven-development** — Delegates should follow TDD for each task
 - **verification-before-completion** — Verify before claiming work is done

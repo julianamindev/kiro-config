@@ -17,7 +17,7 @@
   "toolsSettings": {
     "fs_write": {
       "allowedPaths": [
-        "~/personal/kiro-config/**"
+        "/mnt/c/Users/jamin/OneDrive - Infor/Documents/github/kiro-config/**"
       ],
       "deniedPaths": [
         "~/.ssh",

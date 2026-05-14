@@ -33,15 +33,17 @@ kiro-cli doctor
 ## 2. Clone and symlink
 
 ```bash
-git clone https://github.com/rommelporras/kiro-config.git ~/your/path/kiro-config
+git clone <team-repo-url> ~/your/path/kiro-config
 cd ~/your/path/kiro-config
 ./setup.sh
 ```
 
-That's it. Settings (`cli.json`), hooks, steering, skills, and agent config are all
-included in the symlinks — no manual `kiro-cli settings` commands needed.
+`setup.sh` symlinks `~/.kiro/{agents,skills,steering,hooks,docs}` into your clone, then
+runs `scripts/sync-mcp.sh` to **merge** the team's MCP servers (Context7, AWS Docs) into
+your existing `~/.kiro/settings/mcp.json` — your personal MCP config (e.g., Gitlab,
+Atlassian) is preserved as-is.
 
-> **Personalize paths:** run `./scripts/personalize.sh` to update agent allowedPaths to your project directories. See [Team Onboarding → Step 2](team-onboarding.md#step-2-personalize) for details.
+> **Personalize paths:** run `./scripts/personalize.sh` to update agent allowedPaths to your project directories. See [GETTING-STARTED.md](../../GETTING-STARTED.md) for the full walkthrough.
 
 ## 3. Set AWS profile (if using AWS MCP servers)
 
@@ -70,9 +72,9 @@ Inside a Kiro CLI session, run:
 ```
 
 **Expected:**
-- 12 global steering files (`engineering.md`, `tooling.md`, `universal-rules.md`, `python-boto3.md`, `security.md`, `aws-cli.md`, `shell-bash.md`, `typescript.md`, `web-development.md`, `frontend.md`, `design-principles.md`, `terraform.md`)
-- 20 global skills
-- 4 global MCP servers (Context7, AWS Docs, AWS Diagram, Playwright)
+- 10 global steering files (`engineering.md`, `tooling.md`, `universal-rules.md`, `python-boto3.md`, `security.md`, `aws-cli.md`, `shell-bash.md`, `web-development.md`, `frontend.md`, `design-principles.md`)
+- 17 global skills
+- 2 global MCP servers (Context7, AWS Docs)
 
 Also check:
 
@@ -89,10 +91,13 @@ still require approval — press `t` to trust a tool for the session.
 
 ### Trusted paths
 
-- **Read:** `~/.kiro`, `~/personal`, `~/eam`
-- **Write:** `~/personal`, `~/eam`
+After running `personalize.sh`, your project paths are wired into every agent. To check the current state:
 
-> Customize paths by running `personalize.sh` or editing `agents/base.json` → `toolsSettings` directly.
+```bash
+jq '.toolsSettings.fs_read.allowedPaths, .toolsSettings.fs_write.allowedPaths' agents/devops-orchestrator.json
+```
+
+> Customize paths by running `personalize.sh` (preferred) or editing the agent JSONs' `toolsSettings` directly.
 
 ## Updating
 
@@ -113,7 +118,7 @@ for the required extension fix.
 
 ## Next steps
 
-- [Skill catalog](../reference/skill-catalog.md) — understand the 20 available skills
+- [Skill catalog](../reference/skill-catalog.md) — understand the 17 available skills
 - [Security model](../reference/security-model.md) — how the 3 defense layers work
 - [Creating custom agents](../reference/creating-agents.md) — build project-specific agents
 - [Audit playbook](../reference/audit-playbook.md) — invariants and health checks for ongoing maintenance

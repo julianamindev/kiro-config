@@ -1,6 +1,6 @@
 {
   "name": "devops-python",
-  "description": "Writes and modifies Python scripts. Follows TDD, uses boto3 for AWS, argparse for CLIs, and verifies before completing.",
+  "description": "Writes and modifies Python scripts. Uses boto3 for AWS, argparse for CLIs, and verifies before completing.",
   "prompt": "file://./prompts/devops-python.md",
   "model": "claude-sonnet-4.6",
   "tools": [
@@ -21,8 +21,7 @@
   "toolsSettings": {
     "fs_write": {
       "allowedPaths": [
-        "~/personal/**",
-        "~/eam/**",
+        "/mnt/c/Users/jamin/OneDrive - Infor/Documents/gitlab/**",
         "./**"
       ],
       "deniedPaths": [
@@ -118,7 +117,6 @@
   "resources": [
     "file://~/.kiro/steering/**/*.md",
     "file://.kiro/steering/**/*.md",
-    "skill://~/.kiro/skills/test-driven-development/SKILL.md",
     "skill://~/.kiro/skills/systematic-debugging/SKILL.md",
     "skill://~/.kiro/skills/verification-before-completion/SKILL.md",
     "skill://~/.kiro/skills/receiving-code-review/SKILL.md",

@@ -74,7 +74,7 @@ Files outside allowed paths require user approval per operation.
 
 Shell-level blocks in `execute_bash` settings. Defense-in-depth alongside bash-write-protect.sh hook.
 
-**Denied (recursive rm):** Subagents block across flag variants via four patterns — `rm -r.*`, `rm -[a-zA-Z]*r[a-zA-Z]* .*`, `rm --recursive.*`, `rm --force --recursive.*` — while allowing single-file rm. Orchestrator uses the same patterns minus `rm -r.*` (three patterns). `devops-reviewer`, `devops-terraform`, and `devops-kiro-config` use the stricter `rm .*` to block every rm invocation.
+**Denied (recursive rm):** Subagents block across flag variants via four patterns — `rm -r.*`, `rm -[a-zA-Z]*r[a-zA-Z]* .*`, `rm --recursive.*`, `rm --force --recursive.*` — while allowing single-file rm. Orchestrator uses the same patterns minus `rm -r.*` (three patterns). `devops-reviewer` and `devops-kiro-config` use the stricter `rm .*` to block every rm invocation.
 
 **Denied (destructive commands, all agents):** `chmod -R 777 /`, `mkfs.`, `dd if=/dev.*`, `> /dev/sd`, `> /dev/nvme`. The `.*` suffix on `dd` is required because Kiro CLI regex is anchored with `\A`/`\z` — patterns must match the full command string, not a substring.
 
